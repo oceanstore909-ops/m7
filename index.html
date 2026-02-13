@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M7 HUB - GERADOR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --azul-neon: #87CEEB;
+            --azul-profundo: #000033;
+            --azul-medio: #000080;
+            --texto: #E6F3FF;
+        }
+
+        body {
+            background: linear-gradient(135deg, #00001a 0%, #000033 50%, #000066 100%);
+            color: var(--texto);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            z-index: 1;
+        }
+
+        /* HEADER ESTILO M7 */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--azul-neon);
+            text-shadow: 0 0 15px var(--azul-neon);
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        /* LOGIN BOX */
+        .login-container {
+            background: rgba(0, 0, 51, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(135, 206, 235, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            margin-top: 0;
+            color: var(--azul-neon);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--azul-medio);
+            border-radius: 10px;
+            color: white;
+            font-family: inherit;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--azul-neon);
+            box-shadow: 0 0 10px rgba(135, 206, 235, 0.2);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            background: var(--azul-medio);
+            color: white;
+            border: 1px solid var(--azul-neon);
+        }
+
+        .btn-secondary:hover {
+            background: var(--azul-neon);
+            color: var(--azul-profundo);
+            box-shadow: 0 0 20px var(--azul-neon);
+        }
+
+        /* MODAIS */
+        .modal, .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 20, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            visibility: hidden; opacity: 0; transition: 0.3s;
+        }
+
+        .modal.visible, .overlay.visible {
+            visibility: visible; opacity: 1;
+        }
+
+        .modal-content, .progress-content {
+            background: var(--azul-profundo);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--azul-neon);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .redacao-items {
+            max-height: 250px;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+
+        .redacao-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            border-left: 4px solid var(--azul-medio);
+        }
+
+        .redacao-card.selected {
+            border-left-color: var(--azul-neon);
+            background: rgba(135, 206, 235, 0.1);
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--azul-neon);
+            border-radius: 50%;
+            width: 40px; height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .hidden { display: none !important; }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.7rem;
+            opacity: 0.6;
+        }
+
+        .footer a { color: var(--azul-neon); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>M7 HUB</h1>
+                <p class="subtitle">SALA DO FUTURO (AI EDITION)</p>
+            </div>
+        </header>
+
+        <section id="loginSection" class="section">
+            <div class="login-container">
+                <h2>Acesso</h2>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label>RA</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="ra" placeholder="ex: 123456789sp" required>
+                        </div>
+                    </div>
+                                        
+                    <div class="input-group">
+                        <label>Senha</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="senha" placeholder="Sua senha" required>
+                        </div>
+                    </div>
+
+                    <button type="button" id="searchRedacaoBtn" class="btn btn-secondary">
+                        <i class="fa fa-search"></i> BUSCAR REDAÇÕES
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Discord: <a href="https://discord.gg/platformdestroyer">Platform Destroyer</a><br>
+            Design by M7 HUB
+        </footer>
+    </div>
+
+    <div id="redacaoSelectionModal" class="modal">
+        <div class="modal-content">
+            <h2>Redações</h2>
+            <div id="redacaoListContainer" class="redacao-items">
+                </div>
+            <button id="selectRedacaoBtn" class="btn btn-secondary" disabled>FAZER AGORA</button>
+            <button onclick="closeModal()" style="background:none; border:none; color:white; margin-top:10px; cursor:pointer;">Cancelar</button>
+        </div>
+    </div>
+
+    <div id="progressModal" class="overlay">
+        <div class="progress-content">
+            <h2 id="progTitle">IA PROCESSANDO</h2>
+            <div class="spinner"></div>
+            <div id="progressMsg">Iniciando motor M7...</div>
+        </div>
+    </div>
+
+    <script>
+        const GEMINI_KEY = "AIzaSyBzJy08-kvAZVy2wbVnTblnAN3mC08JfOc";
+        const PROXY = "https://api.allorigins.win/raw?url=";
+        let userToken = "";
+        let selectedId = null;
+        let selectedTema = "";
+
+        // Abrir/Fechar Modal
+        function openModal() { document.getElementById('redacaoSelectionModal').classList.add('visible'); }
+        function closeModal() { document.getElementById('redacaoSelectionModal').classList.remove('visible'); }
+
+        document.getElementById('searchRedacaoBtn').onclick = async () => {
+            const ra = document.getElementById('ra').value;
+            const senha = document.getElementById('senha').value;
+            if(!ra || !senha) return alert("Preencha RA e Senha!");
+
+            const st = document.getElementById('progressModal');
+            const msg = document.getElementById('progressMsg');
+            st.classList.add('visible');
+            msg.innerHTML = "Autenticando na SED...";
+
+            try {
+                // Login
+                const logRes = await fetch(PROXY + encodeURIComponent('https://sedintegracoes.educacao.sp.gov.br/credenciais/api/LoginCompletoToken'), {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({user: ra, senha: senha, "Ocp-Apim-Subscription-Key": "2b03c1db3884488795f79c37c069381a"})
+                });
+                const logData = await logRes.json();
+                userToken = logData.token;
+
+                // Buscar Atividades
+                msg.innerHTML = "Buscando redações reais...";
+                const ativRes = await fetch(PROXY + encodeURIComponent('https://redacaopaulista.educacao.sp.gov.br/api/Redacao/ListarAtividades'), {
+                    headers: {'Authorization': 'Bearer ' + userToken}
+                });
+                const atividades = await ativRes.json();
+
+                const container = document.getElementById('redacaoListContainer');
+                container.innerHTML = "";
+                atividades.forEach(atv => {
+                    const div = document.createElement('div');
+                    div.className = 'redacao-card';
+                    div.innerHTML = `<strong>${atv.titulo || atv.tema}</strong><br><small>${atv.status || 'Pendente'}</small>`;
+                    div.onclick = () => {
+                        document.querySelectorAll('.redacao-card').forEach(c => c.classList.remove('selected'));
+                        div.classList.add('selected');
+                        selectedId = atv.idAtividade || atv.id;
+                        selectedTema = atv.titulo || atv.tema;
+                        document.getElementById('selectRedacaoBtn').disabled = false;
+                    };
+                    container.appendChild(div);
+                });
+
+                st.classList.remove('visible');
+                openModal();
+            } catch (e) {
+                alert("Erro ao conectar. Verifique os dados.");
+                st.classList.remove('visible');
+            }
+        };
+
+        document.getElementById('selectRedacaoBtn').onclick = async () => {
+            closeModal();
+            const st = document.getElementById('progressModal');
+            const msg = document.getElementById('progressMsg');
+            st.classList.add('visible');
+            msg.innerHTML = "IA Gerando Redação...";
+
+            try {
+                // Gemini IA
+                const iaRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_KEY}`, {
+                    method: 'POST',
+                    body: JSON.stringify({contents: [{parts: [{text: `Escreva uma redação curta (200 palavras) sobre: ${selectedTema}`}]}]})
+                });
+                const iaData = await iaRes.json();
+                const texto = iaData.candidates[0].content.parts[0].text;
+
+                msg.innerHTML = "Enviando rascunho oficial...";
+                
+                // Salvar Rascunho
+                await fetch(PROXY + encodeURIComponent('https://redacaopaulista.educacao.sp.gov.br/api/Redacao/SalvarRascunho'), {
+                    method: 'POST',
+                    headers: {'Authorization': 'Bearer ' + userToken, 'Content-Type': 'application/json'},
+                    body: JSON.stringify({idAtividade: selectedId, titulo: selectedTema, texto: texto})
+                });
+
+                alert("M7 HUB: Redação salva com sucesso!");
+            } catch (e) {
+                alert("Erro no processo.");
+            }
+            st.classList.remove('visible');
+        };
+    </script>
+</body>
+</html>
